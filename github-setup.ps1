@@ -1,5 +1,8 @@
 # One-time: GitHub auth + create remote repo + push (GitHub CLI).
 # Prerequisite: winget packages Git.Git and GitHub.cli (already installed if you followed the setup plan).
+#
+# Cursor editor (optional): press Ctrl+Shift+P, run "GitHub: Sign In", finish in the browser.
+# Agent commits: in chat ask to stage/commit/push and approve terminal commands when prompted.
 $ErrorActionPreference = "Stop"
 $env:Path = [System.Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path", "User")
 Set-Location $PSScriptRoot
