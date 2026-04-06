@@ -1,0 +1,3 @@
+# Local GitHub PAT for non-interactive gh auth (never commit this file).
+.gh-token
+.env.local
