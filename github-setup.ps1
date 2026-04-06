@@ -38,7 +38,12 @@ function Ensure-GhAuth {
 
 Ensure-GhAuth
 
-if (git remote get-url origin 2>$null) {
+$oldEap = $ErrorActionPreference
+$ErrorActionPreference = "SilentlyContinue"
+$null = git remote get-url origin 2>&1
+$hasOrigin = ($LASTEXITCODE -eq 0)
+$ErrorActionPreference = $oldEap
+if ($hasOrigin) {
     git push -u origin main
     if ($LASTEXITCODE -ne 0) { throw "git push failed (exit $LASTEXITCODE)" }
     exit 0
