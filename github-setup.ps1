@@ -12,8 +12,12 @@ $env:Path = [System.Environment]::GetEnvironmentVariable("Path", "Machine") + ";
 Set-Location $PSScriptRoot
 
 function Ensure-GhAuth {
-    gh auth status *> $null
-    if ($LASTEXITCODE -eq 0) { return }
+    $oldEap = $ErrorActionPreference
+    $ErrorActionPreference = "SilentlyContinue"
+    gh auth status 2>&1 | Out-Null
+    $authed = ($LASTEXITCODE -eq 0)
+    $ErrorActionPreference = $oldEap
+    if ($authed) { return }
 
     $token = $env:GH_TOKEN
     if ([string]::IsNullOrWhiteSpace($token)) { $token = $env:GITHUB_TOKEN }
